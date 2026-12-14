@@ -1,0 +1,6 @@
+# 仅供合并到现有配置。请自行选择首次触发时间和时区。
+[codex]
+enabled = true
+reasoning_effort = "low"
+auto_redeem = false
+# align_start = "2030-01-01T08:00:00+00:00"
