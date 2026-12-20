@@ -43,3 +43,11 @@ Remove-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' 
 ```
 
 请将真实配置、凭据、运行日志及状态文件保留在本机。
+
+## 可选的定期检查
+
+将 watchdog.vbs 放到 limitping.exe 旁。在 Windows 任务计划程序中创建当前用户登录后每 5 分钟重复、持续时间无限期的任务。程序填 wscript.exe，参数填用双引号括起来的 watchdog.vbs 完整路径。选择仅在用户登录时运行，并禁止并发实例。
+
+脚本通过 WMI 查找命令行包含 watch codex 的 limitping.exe。其他目录的同名监控也会被计入。未检测到时会尝试后台启动，并向 %USERPROFILE%\.config\limitping\watchdog.log 追加命令退出码（需目录存在且可写）。脚本只检查进程是否存在，无法判断进程是否卡死。找不到同目录主程序时返回 2。
+
+**手动停止监控前请先禁用该计划任务**，否则下次检查可能重新启动监控并消耗额度。
